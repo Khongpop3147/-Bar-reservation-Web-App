@@ -1,0 +1,6 @@
+.actions { display: flex; gap: var(--space-xs); }
+.confirmBtn { padding: var(--space-xs) var(--space-sm); background: var(--success-bg); color: var(--success); border: 1px solid rgba(76,175,125,0.2); border-radius: var(--radius-sm); font-size: var(--text-xs); cursor: pointer; transition: all var(--transition-fast); }
+.confirmBtn:hover { background: rgba(76,175,125,0.2); border-color: var(--success); }
+.cancelBtn { padding: var(--space-xs) var(--space-sm); background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(231,76,94,0.2); border-radius: var(--radius-sm); font-size: var(--text-xs); cursor: pointer; transition: all var(--transition-fast); }
+.cancelBtn:hover { background: rgba(231,76,94,0.2); border-color: var(--danger); }
+.muted { color: var(--text-tertiary); }

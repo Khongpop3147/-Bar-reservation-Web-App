@@ -1,0 +1,173 @@
+/* ──────────────────────────────────────────
+   Toast Component Styles
+   ────────────────────────────────────────── */
+
+.container {
+  position: fixed;
+  top: calc(var(--header-height) + var(--space-md));
+  right: var(--space-lg);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  pointer-events: none;
+  max-width: 420px;
+  width: 100%;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-secondary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  pointer-events: all;
+  animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.toastExiting {
+  animation: toastSlideOut 0.25s ease-in forwards;
+}
+
+/* Colored left border accent */
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+/* ── Variants ── */
+
+.success::before {
+  background: var(--success);
+}
+
+.error::before {
+  background: var(--danger);
+}
+
+.warning::before {
+  background: var(--warning);
+}
+
+.info::before {
+  background: var(--info);
+}
+
+/* ── Icon ── */
+
+.icon {
+  flex-shrink: 0;
+  font-size: var(--text-lg);
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.success .icon { color: var(--success); }
+.error .icon { color: var(--danger); }
+.warning .icon { color: var(--warning); }
+.info .icon { color: var(--info); }
+
+/* ── Content ── */
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* ── Close ── */
+
+.close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.close:hover {
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+}
+
+/* ── Progress bar ── */
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  animation: progressShrink 5s linear forwards;
+}
+
+.success .progressBar { background: var(--success); }
+.error .progressBar { background: var(--danger); }
+.warning .progressBar { background: var(--warning); }
+.info .progressBar { background: var(--info); }
+
+@keyframes progressShrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* ── Animations ── */
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 480px) {
+  .container {
+    left: var(--space-md);
+    right: var(--space-md);
+    max-width: none;
+  }
+}
