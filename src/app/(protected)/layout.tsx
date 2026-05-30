@@ -1,5 +1,5 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import PublicSidebar from "@/components/layout/PublicSidebar";
+import TopBar from "@/components/layout/TopBar";
 
 export default function ProtectedLayout({
   children,
@@ -8,11 +8,11 @@ export default function ProtectedLayout({
 }) {
   return (
     <>
-      <Header />
-      <main style={{ minHeight: "calc(100vh - 72px)", paddingTop: "72px" }}>
+      <PublicSidebar />
+      <TopBar />
+      <main style={{ marginLeft: "var(--public-sidebar-width)", minHeight: "100vh" }}>
         {children}
       </main>
-      <Footer />
     </>
   );
 }

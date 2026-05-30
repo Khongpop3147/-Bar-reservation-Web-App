@@ -1,39 +1,42 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap");
 
 /* ──────────────────────────────────────────
-   Design Tokens
+   Design Tokens — Neon Green Nightlife Theme
    ────────────────────────────────────────── */
 :root {
-  /* Colors — Dark luxury theme */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-tertiary: #1a1a28;
-  --bg-card: rgba(255, 255, 255, 0.05);
+  /* Colors — Dark nightlife theme with neon green */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #141414;
+  --bg-card: rgba(255, 255, 255, 0.04);
   --bg-card-hover: rgba(255, 255, 255, 0.08);
-  --bg-glass: rgba(255, 255, 255, 0.06);
+  --bg-glass: rgba(255, 255, 255, 0.05);
   --bg-glass-strong: rgba(255, 255, 255, 0.1);
   --bg-input: rgba(255, 255, 255, 0.07);
-  --bg-input-focus: rgba(255, 255, 255, 0.1);
+  --bg-input-focus: rgba(255, 255, 255, 0.12);
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.12);
-  --border-accent: rgba(201, 164, 76, 0.3);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(0, 255, 100, 0.3);
 
-  --text-primary: #f0f0f5;
-  --text-secondary: #8888a0;
-  --text-tertiary: #5a5a72;
-  --text-inverse: #0a0a0f;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --text-tertiary: #666666;
+  --text-inverse: #000000;
 
-  --accent-primary: #c9a44c;
-  --accent-secondary: #e8d5a3;
-  --accent-dark: #a07c2e;
-  --accent-glow: rgba(201, 164, 76, 0.3);
-  --accent-gradient: linear-gradient(135deg, #c9a44c, #e8d5a3);
+  --accent-primary: #00e650;
+  --accent-secondary: #7dff7d;
+  --accent-dark: #00b33e;
+  --accent-glow: rgba(0, 230, 80, 0.25);
+  --accent-gradient: linear-gradient(135deg, #00e650, #7dff7d);
+
+  --orange-badge: #ff8c00;
+  --orange-badge-bg: rgba(255, 140, 0, 0.15);
 
   --danger: #e74c5e;
   --danger-bg: rgba(231, 76, 94, 0.12);
-  --success: #4caf7d;
-  --success-bg: rgba(76, 175, 125, 0.12);
+  --success: #00e650;
+  --success-bg: rgba(0, 230, 80, 0.12);
   --warning: #f5a623;
   --warning-bg: rgba(245, 166, 35, 0.12);
   --info: #5b8def;
@@ -41,12 +44,12 @@
 
   /* Typography */
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: "Playfair Display", Georgia, serif;
+  --font-heading: "Outfit", "Inter", sans-serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.1rem;
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 2rem;
@@ -65,21 +68,21 @@
 
   /* Border Radius */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 30px var(--accent-glow);
-  --shadow-glow-strong: 0 0 60px var(--accent-glow);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.8);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px var(--accent-glow);
+  --shadow-glow-strong: 0 0 40px var(--accent-glow);
 
   /* Transitions */
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -97,6 +100,7 @@
   /* Layout */
   --header-height: 72px;
   --sidebar-width: 280px;
+  --public-sidebar-width: 60px;
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
@@ -130,19 +134,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Background grain texture overlay */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-}
-
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--text-primary);
 }
@@ -315,6 +309,11 @@ ul, ol {
   50% { transform: translateY(-6px); }
 }
 
+@keyframes bannerSlide {
+  0% { opacity: 0; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.5s ease-out forwards;
 }
@@ -354,7 +353,7 @@ ul, ol {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
