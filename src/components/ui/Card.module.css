@@ -1,0 +1,98 @@
+/* ──────────────────────────────────────────
+   Card Component Styles
+   ────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth),
+    background var(--transition-smooth);
+}
+
+/* ── Variants ── */
+
+.default {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.solid {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.outlined {
+  background: transparent;
+  border: 1px solid var(--border-medium);
+}
+
+/* ── Padding ── */
+
+.padSm {
+  padding: var(--space-md);
+}
+
+.padMd {
+  padding: var(--space-xl);
+}
+
+.padLg {
+  padding: var(--space-2xl);
+}
+
+.padNone {
+  padding: 0;
+}
+
+/* ── Hoverable ── */
+
+.hoverable {
+  cursor: pointer;
+}
+
+.hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-medium);
+}
+
+.hoverable.default:hover {
+  background: var(--bg-glass-strong);
+}
+
+.hoverable.solid:hover {
+  background: var(--bg-tertiary);
+}
+
+.hoverable.outlined:hover {
+  border-color: var(--accent-primary);
+}
+
+/* ── Glowing ── */
+
+.glowing {
+  animation: cardGlow 3s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-card), 0 0 20px var(--accent-glow);
+  }
+  50% {
+    box-shadow: var(--shadow-card), 0 0 40px var(--accent-glow);
+  }
+}
+
+.glowing.hoverable:hover {
+  animation: none;
+  box-shadow: var(--shadow-lg), var(--shadow-glow-strong);
+}

@@ -1,0 +1,6 @@
+.cancelBtn { padding: var(--space-xs) var(--space-md); background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(231,76,94,0.2); border-radius: var(--radius-sm); font-size: var(--text-sm); cursor: pointer; transition: all var(--transition-fast); }
+.cancelBtn:hover { background: rgba(231,76,94,0.2); border-color: var(--danger); }
+.confirmGroup { display: flex; align-items: center; gap: var(--space-xs); }
+.confirmText { color: var(--danger); font-size: var(--text-sm); font-weight: 600; }
+.confirmBtn { padding: var(--space-xs) var(--space-md); background: var(--danger); color: white; border: none; border-radius: var(--radius-sm); font-size: var(--text-sm); cursor: pointer; }
+.cancelConfirm { padding: var(--space-xs) var(--space-md); background: var(--bg-glass); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: var(--text-sm); cursor: pointer; }

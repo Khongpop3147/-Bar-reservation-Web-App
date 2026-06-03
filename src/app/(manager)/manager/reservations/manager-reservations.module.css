@@ -1,0 +1,15 @@
+.pageTitle { font-family: var(--font-heading); font-size: var(--text-3xl); margin-bottom: var(--space-xl); }
+
+.filters { display: flex; gap: var(--space-md); margin-bottom: var(--space-xl); flex-wrap: wrap; }
+.filterSelect, .filterInput { padding: var(--space-sm) var(--space-md); background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-size: var(--text-sm); }
+.filterSelect:focus, .filterInput:focus { border-color: var(--accent-primary); }
+.filterBtn { padding: var(--space-sm) var(--space-lg); background: var(--accent-gradient); color: var(--text-inverse); border: none; border-radius: var(--radius-md); font-weight: 600; font-size: var(--text-sm); cursor: pointer; }
+
+.tableWrapper { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: var(--space-md); color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; border-bottom: 1px solid var(--border-medium); white-space: nowrap; }
+.table td { padding: var(--space-md); color: var(--text-primary); font-size: var(--text-sm); border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+.table tbody tr { transition: background var(--transition-fast); }
+.table tbody tr:hover { background: var(--bg-card); }
+.emailCell { color: var(--text-secondary); }
+.emptyText { text-align: center; padding: var(--space-2xl); color: var(--text-secondary); }

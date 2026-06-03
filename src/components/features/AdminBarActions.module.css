@@ -1,0 +1,5 @@
+.actions { display: flex; gap: var(--space-xs); }
+.toggleBtn { padding: var(--space-xs) var(--space-sm); background: var(--bg-glass); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: var(--text-xs); cursor: pointer; transition: all var(--transition-fast); }
+.toggleBtn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+.deleteBtn { padding: var(--space-xs) var(--space-sm); background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(231,76,94,0.2); border-radius: var(--radius-sm); font-size: var(--text-xs); cursor: pointer; transition: all var(--transition-fast); }
+.deleteBtn:hover { background: rgba(231,76,94,0.2); border-color: var(--danger); }
