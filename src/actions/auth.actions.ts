@@ -71,3 +71,7 @@ export async function loginAction(formData: FormData) {
     throw error;
   }
 }
+
+export async function loginWithLineAction() {
+  await signIn("line", { redirectTo: "/" });
+}

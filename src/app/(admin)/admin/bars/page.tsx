@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import { getAllBarsAdmin } from "@/actions/bar.actions";
 import AdminBarActions from "@/components/features/AdminBarActions";
+import LineNotifySettings from "@/components/features/LineNotifySettings";
+import { saveLineSettings, testLineMessage } from "@/actions/bar.actions";
 import Badge from "@/components/ui/Badge";
 import styles from "./admin-bars.module.css";
 
@@ -24,6 +26,7 @@ export default async function AdminBarsPage() {
               <th>ที่ตั้ง</th>
               <th>เวลา</th>
               <th>โต๊ะ</th>
+              <th>LINE</th>
               <th>สถานะ</th>
               <th>จัดการ</th>
             </tr>
@@ -44,6 +47,16 @@ export default async function AdminBarsPage() {
                 <td>{bar.location}</td>
                 <td>{bar.openTime}-{bar.closeTime}</td>
                 <td>{bar._count.tables}</td>
+                <td>
+                  <LineNotifySettings
+                    barId={bar.id}
+                    barName={bar.name}
+                    currentChannelToken={bar.lineChannelToken}
+                    currentTargetId={bar.lineTargetId}
+                    onSave={saveLineSettings}
+                    onTest={testLineMessage}
+                  />
+                </td>
                 <td>
                   <Badge variant={bar.isActive ? "success" : "danger"}>
                     {bar.isActive ? "เปิด" : "ปิด"}

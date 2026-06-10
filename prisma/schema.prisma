@@ -1,5 +1,3 @@
-// Prisma Schema — Bar Reservation Web App
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -8,9 +6,99 @@ datasource db {
   provider = "postgresql"
 }
 
-// ──────────────────────────────────────────
-// Enums
-// ──────────────────────────────────────────
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String?
+  role         Role          @default(USER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  lineUserId   String?       @unique
+  managedBars  BarManager[]
+  reservations Reservation[]
+
+  @@map("users")
+}
+
+model Bar {
+  id               String       @id @default(cuid())
+  name             String
+  description      String
+  imageUrl         String
+  location         String
+  openTime         String
+  closeTime        String
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  stageConfig      Json?
+  lineChannelToken String?
+  lineTargetId     String?
+  managers         BarManager[]
+  tables           BarTable[]
+
+  @@map("bars")
+}
+
+model BarManager {
+  id        String   @id @default(cuid())
+  userId    String
+  barId     String
+  createdAt DateTime @default(now())
+  bar       Bar      @relation(fields: [barId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, barId])
+  @@map("bar_managers")
+}
+
+model BarTable {
+  id            String        @id @default(cuid())
+  barId         String
+  tableNumber   Int
+  seats         Int
+  pricePerNight Float
+  isActive      Boolean       @default(true)
+  height        Float         @default(10)
+  posX          Float         @default(0)
+  posY          Float         @default(0)
+  width         Float         @default(10)
+  bar           Bar           @relation(fields: [barId], references: [id], onDelete: Cascade)
+  reservations  Reservation[]
+
+  @@unique([barId, tableNumber])
+  @@map("bar_tables")
+}
+
+model Reservation {
+  id          String            @id @default(cuid())
+  userId      String
+  tableId     String
+  reserveDate DateTime
+  status      ReservationStatus @default(PENDING)
+  totalPrice  Float
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  payment     Payment?
+  table       BarTable          @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reservations")
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  reservationId String        @unique
+  amount        Float
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  reservation   Reservation   @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
 
 enum Role {
   USER
@@ -35,105 +123,4 @@ enum PaymentStatus {
   COMPLETED
   FAILED
   REFUNDED
-}
-
-// ──────────────────────────────────────────
-// Models
-// ──────────────────────────────────────────
-
-model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String
-  passwordHash String
-  role         Role     @default(USER)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-
-  reservations Reservation[]
-  managedBars  BarManager[]
-
-  @@map("users")
-}
-
-model Bar {
-  id          String   @id @default(cuid())
-  name        String
-  description String
-  imageUrl    String
-  location    String
-  openTime    String   // e.g. "18:00"
-  closeTime   String   // e.g. "02:00"
-  isActive    Boolean  @default(true)
-  stageConfig Json?    // Stage position: { posX, posY, width, height }
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  tables   BarTable[]
-  managers BarManager[]
-
-  @@map("bars")
-}
-
-model BarManager {
-  id        String   @id @default(cuid())
-  userId    String
-  barId     String
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  bar  Bar  @relation(fields: [barId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, barId])
-  @@map("bar_managers")
-}
-
-model BarTable {
-  id            String  @id @default(cuid())
-  barId         String
-  tableNumber   Int
-  seats         Int
-  pricePerNight Float
-  isActive      Boolean @default(true)
-  posX          Float   @default(0)   // Position X (% of canvas, 0-100)
-  posY          Float   @default(0)   // Position Y (% of canvas, 0-100)
-  width         Float   @default(10)  // Width (% of canvas)
-  height        Float   @default(10)  // Height (% of canvas)
-
-  bar          Bar           @relation(fields: [barId], references: [id], onDelete: Cascade)
-  reservations Reservation[]
-
-  @@unique([barId, tableNumber])
-  @@map("bar_tables")
-}
-
-model Reservation {
-  id          String            @id @default(cuid())
-  userId      String
-  tableId     String
-  reserveDate DateTime
-  status      ReservationStatus @default(PENDING)
-  totalPrice  Float
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-
-  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  table   BarTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
-  payment Payment?
-
-  @@map("reservations")
-}
-
-model Payment {
-  id            String        @id @default(cuid())
-  reservationId String        @unique
-  amount        Float
-  method        PaymentMethod
-  status        PaymentStatus @default(PENDING)
-  paidAt        DateTime?
-  createdAt     DateTime      @default(now())
-
-  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
-
-  @@map("payments")
 }

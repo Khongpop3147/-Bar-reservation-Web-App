@@ -5,6 +5,14 @@ import { auth } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { requireAdminOrManager } from "@/lib/auth-utils";
 
+import { 
+  sendLinePushMessage, 
+  buildNewReservationMessage,
+  buildCustomerReservationMessage,
+  buildCustomerStatusUpdateMessage,
+  buildManagerStatusUpdateMessage
+} from "@/lib/line-notify";
+
 // ──────────────────────────────────────────
 // Queries
 // ──────────────────────────────────────────
@@ -99,7 +107,10 @@ export async function createReservation(tableId: string, date: string) {
 
   try {
     // Verify table exists and is active
-    const table = await prisma.barTable.findUnique({ where: { id: tableId } });
+    const table = await prisma.barTable.findUnique({
+      where: { id: tableId },
+      include: { bar: { select: { id: true, name: true, lineChannelToken: true, lineTargetId: true } } },
+    });
     if (!table || !table.isActive) {
       return { success: false, error: "ไม่พบโต๊ะที่เลือก" };
     }
@@ -133,8 +144,39 @@ export async function createReservation(tableId: string, date: string) {
       },
     });
 
+    const currentUser = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { lineUserId: true, name: true, email: true },
+    });
+
+    // 🔔 Send LINE push message to bar manager & customer (fire-and-forget)
+    if (table.bar.lineChannelToken) {
+      // 1. Notify Manager
+      if (table.bar.lineTargetId) {
+        const managerMsg = buildNewReservationMessage({
+          barName: table.bar.name,
+          tableNumber: table.tableNumber,
+          seats: table.seats,
+          reserveDate,
+          totalPrice: table.pricePerNight,
+          customerName: currentUser?.name || currentUser?.email || "ไม่ระบุชื่อ",
+        });
+        sendLinePushMessage(table.bar.lineChannelToken, table.bar.lineTargetId, managerMsg).catch(() => {});
+      }
+
+      // 2. Notify Customer (if they logged in via LINE)
+      if (currentUser?.lineUserId) {
+        const customerMsg = buildCustomerReservationMessage({
+          barName: table.bar.name,
+          tableNumber: table.tableNumber,
+          reserveDate,
+        });
+        sendLinePushMessage(table.bar.lineChannelToken, currentUser.lineUserId, customerMsg).catch(() => {});
+      }
+    }
+
     revalidatePath("/my-reservations");
-    revalidatePath(`/reserve/${table.barId}/tables`);
+    revalidatePath(`/reserve/${table.bar.id}/tables`);
     return { success: true, reservationId: reservation.id };
   } catch {
     return { success: false, error: "ไม่สามารถสร้างการจองได้ กรุณาลองใหม่" };
@@ -150,7 +192,10 @@ export async function cancelReservation(id: string) {
   try {
     const reservation = await prisma.reservation.findUnique({ 
       where: { id },
-      include: { table: true },
+      include: { 
+        table: { include: { bar: true } },
+        user: { select: { lineUserId: true } }
+      },
     });
 
     if (!reservation) {
@@ -188,6 +233,28 @@ export async function cancelReservation(id: string) {
       data: { status: "REFUNDED" },
     });
 
+    // Notify Customer
+    if (reservation.table.bar.lineChannelToken && reservation.user.lineUserId) {
+      const msg = buildCustomerStatusUpdateMessage({
+        barName: reservation.table.bar.name,
+        tableNumber: reservation.table.tableNumber,
+        reserveDate: reservation.reserveDate,
+        status: "CANCELLED"
+      });
+      sendLinePushMessage(reservation.table.bar.lineChannelToken, reservation.user.lineUserId, msg).catch(() => {});
+    }
+
+    // Notify Manager/Admin
+    if (reservation.table.bar.lineChannelToken && reservation.table.bar.lineTargetId) {
+      const msg = buildManagerStatusUpdateMessage({
+        barName: reservation.table.bar.name,
+        tableNumber: reservation.table.tableNumber,
+        reserveDate: reservation.reserveDate,
+        status: "CANCELLED"
+      });
+      sendLinePushMessage(reservation.table.bar.lineChannelToken, reservation.table.bar.lineTargetId, msg).catch(() => {});
+    }
+
     revalidatePath("/my-reservations");
     revalidatePath("/admin/reservations");
     revalidatePath(`/reserve/${reservation.table.barId}/tables`);
@@ -200,7 +267,13 @@ export async function cancelReservation(id: string) {
 export async function confirmReservation(id: string) {
   try {
     const { allowedBarIds } = await requireAdminOrManager();
-    const reservation = await prisma.reservation.findUnique({ where: { id }, include: { table: true } });
+    const reservation = await prisma.reservation.findUnique({ 
+      where: { id }, 
+      include: { 
+        table: { include: { bar: true } },
+        user: { select: { lineUserId: true } }
+      } 
+    });
     
     if (!reservation) {
       return { success: false, error: "ไม่พบการจอง" };
@@ -213,8 +286,29 @@ export async function confirmReservation(id: string) {
     await prisma.reservation.update({
       where: { id },
       data: { status: "CONFIRMED" },
-      include: { table: true },
     });
+
+    // Notify Customer
+    if (reservation.table.bar.lineChannelToken && reservation.user.lineUserId) {
+      const msg = buildCustomerStatusUpdateMessage({
+        barName: reservation.table.bar.name,
+        tableNumber: reservation.table.tableNumber,
+        reserveDate: reservation.reserveDate,
+        status: "CONFIRMED"
+      });
+      sendLinePushMessage(reservation.table.bar.lineChannelToken, reservation.user.lineUserId, msg).catch(() => {});
+    }
+
+    // Notify Manager/Admin
+    if (reservation.table.bar.lineChannelToken && reservation.table.bar.lineTargetId) {
+      const msg = buildManagerStatusUpdateMessage({
+        barName: reservation.table.bar.name,
+        tableNumber: reservation.table.tableNumber,
+        reserveDate: reservation.reserveDate,
+        status: "CONFIRMED"
+      });
+      sendLinePushMessage(reservation.table.bar.lineChannelToken, reservation.table.bar.lineTargetId, msg).catch(() => {});
+    }
     revalidatePath("/admin/reservations");
     revalidatePath("/my-reservations");
     revalidatePath(`/reserve/${reservation.table.barId}/tables`);
